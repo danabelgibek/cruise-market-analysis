@@ -1,0 +1,11 @@
+pandas
+numpy
+requests
+beautifulsoup4
+deep-translator
+matplotlib
+seaborn
+plotly
+scipy
+scikit-learn
+squarify

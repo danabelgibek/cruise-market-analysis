@@ -1,155 +1,98 @@
-# 🚢 Cruise Market Analysis
+# Cruise Market Analysis
 
-**An Exploratory Data Analysis of Cruise Market Pricing, Companies, Regions, and Seasonal Trends.**
+Exploratory data analysis of cruise pricing, cruise companies, destinations, regions, and seasonal trends, with a Tableau dashboard and project report/presentation.
 
-This project explores cruise market data collected from the Center Cruises website. It focuses on understanding pricing patterns, comparing cruise companies, exploring regional differences, and identifying seasonal trends through data analysis and visualization.
-
-## 📌 Project Overview
-
-The project follows an end-to-end data analytics workflow, including web scraping, data cleaning, feature engineering, exploratory data analysis, statistical analysis, and visualization.
-
-### Project Objectives
-
-- Collect cruise offer data through web scraping.
-- Clean and preprocess raw datasets.
-- Analyze pricing differences across cruise companies and regions.
-- Explore seasonal and monthly pricing trends.
-- Create meaningful features for deeper analysis.
-- Identify relationships between numerical variables.
-- Communicate findings through data visualizations.
-
-## 📊 Dataset Overview
-
-| Metric | Value |
-|---|---:|
-| Initial records | ~20,000 |
-| Duplicate records detected | 11,457 |
-| Final dataset | 5,306 |
-| Features | 47 |
-
-## 🛠️ Technologies Used
-
-| Category | Tools |
-|---|---|
-| Programming | Python |
-| Data Manipulation | Pandas, NumPy |
-| Web Scraping | Requests, BeautifulSoup |
-| Visualization | Matplotlib, Seaborn, Plotly |
-| Statistical Analysis | SciPy |
-| Data Preprocessing | Scikit-learn |
-| Environment | Jupyter Notebook |
-
-## 📈 Data Visualizations
-
-The project includes several visualizations to explore cruise market pricing and relationships between different variables.
-
-### 1. Average Price per Night by Company
-
-![Average Price per Night by Company](average_price_per_night_by_company.png)
-
-Comparison of average cruise prices per night across different cruise companies.
-
-### 2. Correlation Heatmap
-
-![Correlation Heatmap](correlation_heatmap.png)
-
-A correlation heatmap used to explore relationships between numerical features in the dataset.
-
-### 3. Monthly Price Cycle
-
-![Monthly Price Cycle](monthly_price_cycle.png)
-
-Visualization of monthly cruise pricing patterns and potential seasonal variations.
-
-### 4. Price per Night by Season
-
-![Price per Night by Season](price_per_night_by_season.png)
-
-Comparison of cruise prices per night across different seasons.
-
-## ⚙️ Project Workflow
-
-**1. Data Collection**
-- Extracting cruise offer information using Requests and BeautifulSoup.
-- Collecting pricing, company, destination, and cruise-related attributes.
-
-**2. Data Cleaning**
-- Handling missing values and duplicates.
-- Converting dates, prices, and duration columns.
-- Translating text fields.
-- Preparing structured data for analysis.
-
-**3. Feature Engineering**
-- Price per night.
-- Price segments.
-- Departure month and day of the week.
-- Season.
-- Number of ports.
-- Geographic regions.
-- Company and ship-related features.
-
-**4. Exploratory Data Analysis**
-- Company-level price comparisons.
-- Regional pricing patterns.
-- Monthly and seasonal trends.
-- Price distributions.
-- Correlations between numerical variables.
-
-**5. Visualization**
-- Static visualizations using Matplotlib and Seaborn.
-- Interactive visualizations using Plotly.
-
-## 🔍 Key Research Questions
-
-- How do cruise prices differ between companies?
-- Are there noticeable seasonal pricing patterns?
-- How does cruise pricing change throughout the year?
-- Which numerical variables show stronger correlations?
-- How does cruise duration relate to price per night?
-
-## 📁 Repository Structure
+## Project contents
 
 ```text
 cruise-market-analysis/
-│
-├── README.md
-├── cruise_market_analysis.ipynb
-│
-├── average_price_per_night_by_company.png
-├── correlation_heatmap.png
-├── monthly_price_cycle.png
-└── price_per_night_by_season.png
+├── data/
+│   └── cruise_market_dataset.csv
+├── dashboard/
+│   └── cruise_market_dashboard.twb
+├── notebooks/
+│   └── cruise_market_analysis.ipynb
+├── reports/
+│   ├── analysis_report.pdf
+│   └── project_presentation.pdf
+├── visuals/                 # Exported EDA charts and model results
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## ▶️ How to Run
+## Dataset
 
-Clone the repository:
+The included dataset has **5,053 rows and 32 columns**. It contains cruise listings and engineered features, including company, ship, price, duration, dates, destinations, price per night, season, region, company segment, and encoded variables.
 
-```bash
-git clone https://github.com/danabelgibek/cruise-market-analysis.git
-cd cruise-market-analysis
-```
+The CSV is a prepared analysis dataset; the notebook also documents data collection, cleaning, feature engineering, exploratory analysis, hypothesis testing/time-series analysis, and machine-learning sections.
 
-Install the required libraries:
+## Files
 
-```bash
-pip install pandas numpy requests beautifulsoup4 matplotlib seaborn plotly scikit-learn scipy deep-translator
-```
+- **Notebook:** analysis workflow and code.
+- **Dataset:** prepared CSV used by the analysis/dashboard.
+- **Dashboard:** Tableau workbook (`.twb`).
+- **Report:** written project report in PDF.
+- **Presentation:** slides in PDF.
 
-Open `cruise_market_analysis.ipynb` using Jupyter Notebook or Google Colab.
 
-**Note:** The original data collection process depends on the source website. Website structure and availability may change, and some intermediate CSV files may be required to reproduce the complete analysis.
+## Visualizations
 
-## ⚠️ Limitations
+The project includes a chart gallery with visualizations exported directly from the analysis notebook. It covers price distributions, company and seasonal comparisons, regional analysis, relationships between variables, a summary dashboard, and machine-learning model evaluation.
 
-- The dataset represents collected website offers, not the entire cruise industry.
-- Regional classifications rely on keyword matching.
-- Price comparisons depend on consistent currency and price definitions.
-- The analysis is descriptive and does not establish causal relationships.
+### Exploratory Data Analysis
 
-## 👩‍💻 Author
+| Visualization | What it explores |
+|---|---|
+| [Price Distribution](visuals/price_distribution.png) | Distribution and shape of cruise prices |
+| [Pricing Market Entry Points](visuals/pricing_market_entry_points.png) | Price ranges and the dominant market segment |
+| [Price per Night Distribution](visuals/price_per_night_distribution.png) | Distribution of normalized cruise prices |
+| [Company Comparison](visuals/company_average_median_price.png) | Average vs. median price per night by company |
+| [Seasonal Boxplot](visuals/price_per_night_by_season_boxplot.png) | Seasonal price distributions and outliers |
+| [Correlation Heatmap](visuals/feature_correlation_heatmap.png) | Relationships among numerical features |
+| [Monthly Price Trend](visuals/monthly_seasonal_price_trend.png) | Monthly pricing cycle and seasonal patterns |
+| [Regional Violin Plot](visuals/price_per_night_by_region_violin.png) | Price distribution across regions |
+| [Segment & Region Donuts](visuals/price_segment_and_region_donut_charts.png) | Composition of price segments and regions |
+| [Price vs. Duration Scatter](visuals/price_duration_scatter.png) | Relationship between cruise duration and price per night |
+| [Pairplot](visuals/pairplot_key_variables.png) | Pairwise relationships between selected numeric variables |
+| [Region × Segment Treemap](visuals/region_segment_treemap.png) | Market composition across region and price segment |
+| [EDA Summary Dashboard](visuals/eda_summary_dashboard.png) | Multiple key EDA views in one figure |
 
-**Dana Belgibek**  
-Data Science Student | SDU University
+### Machine Learning
 
-[GitHub](https://github.com/danabelgibek)
+| Visualization | What it explores |
+|---|---|
+| [Actual vs. Predicted](visuals/actual_vs_predicted_models.png) | Regression model prediction performance |
+| [Random Forest Feature Importance](visuals/random_forest_feature_importance.png) | Features contributing to the Random Forest model |
+
+> The images are static exports for convenient viewing on GitHub. The notebook contains the code and, where available, interactive visualizations.
+
+## How to run
+
+1. Clone or download this repository.
+2. Create a Python environment (Python 3.10+ recommended).
+3. Install packages:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Open `notebooks/cruise_market_analysis.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
+5. If using the notebook's scraping/translation sections, review the source website and the intermediate-file paths first. Those sections were originally written in a Colab-style workflow and may need path adjustments to run locally.
+6. Open `dashboard/cruise_market_dashboard.twb` with Tableau Desktop. If Tableau asks to reconnect the data, select `data/cruise_market_dataset.csv`.
+
+## Analysis topics
+
+- Cruise price and price-per-night comparisons
+- Company, ship, region, and season analysis
+- Data cleaning and feature engineering
+- Exploratory data analysis and visualizations
+- Hypothesis testing and time-series analysis
+- Machine-learning experiments
+
+## Notes
+
+- The dataset is included as a project snapshot for reproducibility and convenience.
+- The notebook's web-scraping code depends on the availability and structure of the source website and may not work unchanged in the future.
+- No claim is made that prices represent current live offers.
+
