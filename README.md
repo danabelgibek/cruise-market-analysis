@@ -89,6 +89,21 @@ The project includes:
 - Model evaluation visualizations
 - Random Forest feature importance analysis
 
+## 📋 Data
+
+- **Source:** cruise listings scraped from center.cruises (sea cruises, departures from April 2026 to April 2027).
+- **One row** is one cruise offer: name and route, ship, company, price, duration, dates, and engineered features (price per night, season, region, price segment).
+- **Size:** 5,053 cruises from 9 companies and 32 columns.
+
+## ⚠️ Limitations
+
+- **Prices of €1,000 and more were parsed incorrectly.** On the website, prices are written with a space between thousands (for example "1 299 €"). The parsing code took only the digits before the first space, so a price of 1,299 € became 1 €. As a result:
+  - cruises priced from 1,000 to 10,999 € were removed by the filter `price > 10` and are missing from the data;
+  - 139 cruises priced at 11,000 € or more were kept with wrong prices of 11–99 €, mostly from luxury companies (Azamara, The Ritz-Carlton Yacht Collection, Oceania).
+  
+  The analysis is therefore reliable only for **cruises under €1,000** (4,914 offers). Conclusions about luxury companies and the most expensive segment should not be used. The fix is to keep all digits (`str.replace(r'\D', '', regex=True)`) and collect the data again; the original price text was not saved, so the current dataset cannot be corrected.
+- **The machine learning results are overstated.** The features `avg_price_by_company`, `avg_price_by_season` and `avg_price_by_region` were calculated from the price on the whole dataset, including the test set, so information about the target leaked into the model. These averages should be calculated on the training set only.
+
 ## 📁 Project Structure
 
 ```text
