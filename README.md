@@ -192,8 +192,12 @@ Open the Tableau workbook located in the `dashboard/` folder using Tableau Deskt
 - Project presentations
 - Data visualization gallery
 
-## 👩‍💻 Author
+## 👩‍💻 Team
 
-**Dana Belgibek**
+This was a team project. **My role (Dana Belgibek): feature engineering.**
+
+- **Date features:** departure month, day of week, weekend flag (`is_weekend`), season (Winter, Spring, Summer, Autumn) and cyclic month features (sine and cosine), so that a model knows December and January are close in time.
+- **Price per night** (total price divided by the number of nights), which makes cruises of different lengths comparable.
+- **Price segment** based on price per night: Budget (under €100), Mid-range (€100–250) and Luxury (above €250).
 
 Data Analytics Project | Cruise Market Analysis
